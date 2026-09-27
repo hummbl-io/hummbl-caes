@@ -1,0 +1,42 @@
+[
+  {
+    "code": "C",
+    "name": "Coordination",
+    "summary": "How agents communicate, share memory, and avoid destructive state collisions.",
+    "components": [
+      "Append-only TSV/JSONL message bus (hummbl-bus)",
+      "Cognitive Ledger Protocol (CLP) for shared episodic memory",
+      "Contract-driven schema enforcement across agent boundaries (hummbl-contracts)"
+    ]
+  },
+  {
+    "code": "A",
+    "name": "Autonomy",
+    "summary": "How much execution freedom agents receive, and how it is earned or rescinded.",
+    "components": [
+      "Trust scoring and Crucible tier progression (T0 to T4)",
+      "Cryptographic delegation tokens with strict chain depth limits",
+      "Operational tempo modes: Paired (step-by-step), Supervised (async review), Autonomous (bounded surge)"
+    ]
+  },
+  {
+    "code": "E",
+    "name": "Evidence",
+    "summary": "What empirical standards agents must satisfy before claiming durable completion.",
+    "components": [
+      "MTSMU evidence grading tags (VERIFIED_LOCAL, INFERRED, UNVERIFIED)",
+      "Receipts-first discipline: verifiable receipts must precede state mutation",
+      "Cryptographic Krineia audit chains with SHA-256 state tracking"
+    ]
+  },
+  {
+    "code": "S",
+    "name": "Safety",
+    "summary": "What mechanisms prevent out-of-distribution harm and guarantee instantaneous recovery.",
+    "components": [
+      "4-Stage Emergency Kill Switch (Disengaged -> Delegation Ceiling -> Freeze -> Halt)",
+      "Automated Circuit Breakers (CLOSED / HALF_OPEN / OPEN) across all external APIs",
+      "Immutable guardrails on credentials, protected branches, and attribution lines"
+    ]
+  }
+]

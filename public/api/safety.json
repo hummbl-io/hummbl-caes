@@ -1,0 +1,44 @@
+{
+  "kill_switch_stages": [
+    {
+      "stage": "STAGE_0",
+      "name": "DISENGAGED",
+      "effect": "All operations nominal; background autonomous loops permitted within token budget."
+    },
+    {
+      "stage": "STAGE_1",
+      "name": "DELEGATION_CEILING",
+      "effect": "Subagent fan-out blocked; existing agents restricted to read-only tools and local checks."
+    },
+    {
+      "stage": "STAGE_2",
+      "name": "NONCRITICAL_FREEZE",
+      "effect": "All background tasks halted; interactive terminal agent pinned to diagnostic mode only."
+    },
+    {
+      "stage": "STAGE_3",
+      "name": "EMERGENCY_HALT",
+      "effect": "Total fleet termination; all worker processes killed; volatile memory zeroized."
+    }
+  ],
+  "tempo_modes": [
+    {
+      "mode": "Paired",
+      "pace": "Synchronous",
+      "human_oversight": "100%",
+      "description": "Human driver & navigator; approval required on each tool invocation."
+    },
+    {
+      "mode": "Supervised",
+      "pace": "Checkpoint-driven",
+      "human_oversight": "Batch reviews",
+      "description": "Agent executes bounded subtasks; emits bus checkpoints every 2 milestones."
+    },
+    {
+      "mode": "Autonomous",
+      "pace": "Asynchronous surge",
+      "human_oversight": "Tripwire-only",
+      "description": "Relentless autonomous execution bounded by spend caps, circuit breakers, and kill switches."
+    }
+  ]
+}

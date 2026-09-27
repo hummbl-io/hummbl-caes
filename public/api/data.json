@@ -1,0 +1,91 @@
+{
+  "title": "HUMMBL CAES \u2014 Coordination, Autonomy, Evidence, Safety",
+  "version": "0.1.0",
+  "subdomain": "caes.hummbl.dev",
+  "status": "active",
+  "thesis": "CAES is HUMMBL's foundational safety framework for multi-agent AI systems, defining the constitutional rules governing how agents communicate, how autonomy is granted or revoked, what evidence is required, and what safety mechanisms constrain execution.",
+  "pillars": [
+    {
+      "code": "C",
+      "name": "Coordination",
+      "summary": "How agents communicate, share memory, and avoid destructive state collisions.",
+      "components": [
+        "Append-only TSV/JSONL message bus (hummbl-bus)",
+        "Cognitive Ledger Protocol (CLP) for shared episodic memory",
+        "Contract-driven schema enforcement across agent boundaries (hummbl-contracts)"
+      ]
+    },
+    {
+      "code": "A",
+      "name": "Autonomy",
+      "summary": "How much execution freedom agents receive, and how it is earned or rescinded.",
+      "components": [
+        "Trust scoring and Crucible tier progression (T0 to T4)",
+        "Cryptographic delegation tokens with strict chain depth limits",
+        "Operational tempo modes: Paired (step-by-step), Supervised (async review), Autonomous (bounded surge)"
+      ]
+    },
+    {
+      "code": "E",
+      "name": "Evidence",
+      "summary": "What empirical standards agents must satisfy before claiming durable completion.",
+      "components": [
+        "MTSMU evidence grading tags (VERIFIED_LOCAL, INFERRED, UNVERIFIED)",
+        "Receipts-first discipline: verifiable receipts must precede state mutation",
+        "Cryptographic Krineia audit chains with SHA-256 state tracking"
+      ]
+    },
+    {
+      "code": "S",
+      "name": "Safety",
+      "summary": "What mechanisms prevent out-of-distribution harm and guarantee instantaneous recovery.",
+      "components": [
+        "4-Stage Emergency Kill Switch (Disengaged -> Delegation Ceiling -> Freeze -> Halt)",
+        "Automated Circuit Breakers (CLOSED / HALF_OPEN / OPEN) across all external APIs",
+        "Immutable guardrails on credentials, protected branches, and attribution lines"
+      ]
+    }
+  ],
+  "kill_switch_stages": [
+    {
+      "stage": "STAGE_0",
+      "name": "DISENGAGED",
+      "effect": "All operations nominal; background autonomous loops permitted within token budget."
+    },
+    {
+      "stage": "STAGE_1",
+      "name": "DELEGATION_CEILING",
+      "effect": "Subagent fan-out blocked; existing agents restricted to read-only tools and local checks."
+    },
+    {
+      "stage": "STAGE_2",
+      "name": "NONCRITICAL_FREEZE",
+      "effect": "All background tasks halted; interactive terminal agent pinned to diagnostic mode only."
+    },
+    {
+      "stage": "STAGE_3",
+      "name": "EMERGENCY_HALT",
+      "effect": "Total fleet termination; all worker processes killed; volatile memory zeroized."
+    }
+  ],
+  "tempo_modes": [
+    {
+      "mode": "Paired",
+      "pace": "Synchronous",
+      "human_oversight": "100%",
+      "description": "Human driver & navigator; approval required on each tool invocation."
+    },
+    {
+      "mode": "Supervised",
+      "pace": "Checkpoint-driven",
+      "human_oversight": "Batch reviews",
+      "description": "Agent executes bounded subtasks; emits bus checkpoints every 2 milestones."
+    },
+    {
+      "mode": "Autonomous",
+      "pace": "Asynchronous surge",
+      "human_oversight": "Tripwire-only",
+      "description": "Relentless autonomous execution bounded by spend caps, circuit breakers, and kill switches."
+    }
+  ]
+}
