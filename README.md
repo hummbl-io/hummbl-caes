@@ -6,7 +6,7 @@
 
 CAES is the conceptual framework that governs how AI agents coordinate, how much autonomy they receive, what evidence standards they must meet, and what safety mechanisms constrain them. It is the *why* behind HUMMBL's governance runtime.
 
-**Extraction status: DESIGN NEEDED** -- CAES exists as documented principles scattered across founder-mode (kill_switch, circuit_breaker, bus_security, delegation_context). No unified module exists. This repo will formalize the framework and provide a reference implementation.
+**Extraction status: DESIGN NEEDED** -- CAES exists as documented principles scattered across the archived founder-mode repository (kill_switch, circuit_breaker, bus_security, delegation_context; scavenge-only since archival). No unified module exists. This repo will formalize the framework and provide a reference implementation.
 
 ## The Four Pillars
 
